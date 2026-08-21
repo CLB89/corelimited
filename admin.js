@@ -1,5 +1,6 @@
 const BRL_ADMIN = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const DEMO_KEY = "core-products-demo-v1";
+const ADMIN_EMAIL = "contato@corelimited.shop";
 const $a = selector => document.querySelector(selector);
 const $$a = selector => [...document.querySelectorAll(selector)];
 const adminState = { products: [], search: "", category: "all", token: sessionStorage.getItem("core-admin-token") || "", editId: null, remote: false };
@@ -8,6 +9,21 @@ function cloneSeed() { return JSON.parse(JSON.stringify(window.CORE_CATALOG || [
 function demoLoad() { try { return JSON.parse(localStorage.getItem(DEMO_KEY)) || cloneSeed(); } catch { return cloneSeed(); } }
 function configured() { const c = window.CORE_CONFIG || {}; return c.SUPABASE_URL && c.SUPABASE_PUBLISHABLE_KEY && !c.SUPABASE_URL.includes("SEU-PROJETO"); }
 function headers(auth = false) { const c = window.CORE_CONFIG; return { apikey: c.SUPABASE_PUBLISHABLE_KEY, "content-type": "application/json", ...(auth && adminState.token ? { Authorization: `Bearer ${adminState.token}` } : {}) }; }
+function isAuthorizedAdmin(user) { return Boolean(user && String(user.email || "").toLowerCase() === ADMIN_EMAIL && user.app_metadata?.role === "admin"); }
+function showLogin(message = "") {
+  adminState.remote = false;
+  $a("#loginPanel").hidden = false;
+  $a("#dashboardPanel").hidden = true;
+  $a("#logoutButton").hidden = true;
+  $a("#loginMessage").textContent = message;
+}
+async function getCurrentAdmin() {
+  if (!adminState.token) return null;
+  const response = await fetch(`${window.CORE_CONFIG.SUPABASE_URL}/auth/v1/user`, { headers: headers(true) });
+  if (!response.ok) return null;
+  const user = await response.json();
+  return isAuthorizedAdmin(user) ? user : null;
+}
 
 async function loadAdminProducts() {
   if (configured() && adminState.token) {
@@ -15,11 +31,12 @@ async function loadAdminProducts() {
     if (response.ok) {
       adminState.remote = true;
       adminState.products = (await response.json()).map(row => ({ ...row, price: Math.round(Number(row.price) * 100), image: row.image_url, sizes: row.product_variants.map(v => v.size), stock: Object.fromEntries(row.product_variants.map(v => [String(v.size), Number(v.stock)])) }));
-      $a("#connectionBadge").textContent = "Supabase conectado"; $a("#logoutButton").hidden = false; return;
+      $a("#connectionBadge").textContent = "Supabase conectado"; $a("#logoutButton").hidden = false; return true;
     }
-    if (response.status === 401) logout();
+    if (response.status === 401 || response.status === 403) { logout(false); showLogin("Sua sessão expirou. Entre novamente."); return false; }
+    throw new Error("Não foi possível carregar o painel.");
   }
-  adminState.remote = false; adminState.products = demoLoad(); $a("#connectionBadge").textContent = "Modo demonstração";
+  adminState.remote = false; adminState.products = demoLoad(); $a("#connectionBadge").textContent = "Modo demonstração"; return true;
 }
 
 function visibleProducts() { const term = adminState.search.toLowerCase(); return adminState.products.filter(p => adminState.category === "all" || p.category === adminState.category).filter(p => !term || `${p.name} ${p.sku}`.toLowerCase().includes(term)); }
@@ -58,17 +75,26 @@ async function saveRemote(product) {
 }
 
 async function login(event) {
-  event.preventDefault(); const data = new FormData(event.currentTarget); const response = await fetch(`${window.CORE_CONFIG.SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: headers(false), body: JSON.stringify({ email: data.get("email"), password: data.get("password") }) }); const result = await response.json();
-  if (!response.ok) return $a("#loginMessage").textContent = result.error_description || result.msg || "Login inválido";
-  adminState.token = result.access_token; sessionStorage.setItem("core-admin-token", result.access_token); $a("#loginPanel").hidden = true; $a("#dashboardPanel").hidden = false; await loadAdminProducts(); renderAdmin();
+  event.preventDefault(); const data = new FormData(event.currentTarget); $a("#loginMessage").textContent = "";
+  const response = await fetch(`${window.CORE_CONFIG.SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: headers(false), body: JSON.stringify({ email: String(data.get("email") || "").trim().toLowerCase(), password: data.get("password") }) }); const result = await response.json();
+  if (!response.ok || !result.access_token || !isAuthorizedAdmin(result.user)) { showLogin("E-mail ou senha inválidos."); return; }
+  adminState.token = result.access_token; sessionStorage.setItem("core-admin-token", result.access_token); $a("#loginPanel").hidden = true; $a("#dashboardPanel").hidden = false;
+  if (await loadAdminProducts()) renderAdmin();
 }
-function logout() { sessionStorage.removeItem("core-admin-token"); adminState.token = ""; location.reload(); }
+function logout(reload = true) { sessionStorage.removeItem("core-admin-token"); adminState.token = ""; if (reload) location.reload(); }
 function closeEdit() { $a("#editModal").hidden = true; document.body.classList.remove("no-scroll"); }
 function toastAdmin(message) { const el = $a("#toast"); el.textContent = message; el.classList.add("is-visible"); setTimeout(() => el.classList.remove("is-visible"), 2500); }
 
 async function initAdmin() {
-  if (configured() && !adminState.token) { $a("#loginPanel").hidden = false; $a("#dashboardPanel").hidden = true; } else { await loadAdminProducts(); renderAdmin(); }
-  $a("#loginForm").addEventListener("submit", login); $a("#logoutButton").addEventListener("click", logout); $a("#editForm").addEventListener("submit", saveProduct); $$a("[data-close-edit]").forEach(el => el.addEventListener("click", closeEdit));
+  if (configured()) {
+    if (!adminState.token) showLogin();
+    else {
+      const user = await getCurrentAdmin();
+      if (!user) { logout(false); showLogin("Entre com uma conta administrativa autorizada."); }
+      else { $a("#loginPanel").hidden = true; $a("#dashboardPanel").hidden = false; if (await loadAdminProducts()) renderAdmin(); }
+    }
+  } else { $a("#dashboardPanel").hidden = false; await loadAdminProducts(); renderAdmin(); }
+  $a("#loginForm").addEventListener("submit", login); $a("#logoutButton").addEventListener("click", () => logout()); $a("#editForm").addEventListener("submit", saveProduct); $$a("[data-close-edit]").forEach(el => el.addEventListener("click", closeEdit));
   $a("#adminSearch").addEventListener("input", e => { adminState.search = e.target.value; renderAdmin(); }); $a("#adminCategory").addEventListener("change", e => { adminState.category = e.target.value; renderAdmin(); });
   $a("#resetDemoButton").addEventListener("click", () => { if (adminState.remote) return toastAdmin("Restauração bloqueada no banco conectado."); localStorage.removeItem(DEMO_KEY); adminState.products = cloneSeed(); renderAdmin(); toastAdmin("Dados demonstrativos restaurados."); });
 }
