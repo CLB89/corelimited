@@ -1,525 +1,125 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <title>CORE Limited — Street Gymwear</title>
-  <meta name="description" content="CORE Limited — roupa para treino e lifestyle. Disciplina, fé e pressão que constrói." />
-
-  <meta property="og:title" content="CORE Limited" />
-  <meta property="og:description" content="Gymwear & lifestyle com pegada urbana. Coleções limitadas." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/logo-core-circle.jpg" />
-
-  <link rel="icon" href="assets/logo-core-circle.jpg" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="CORE Limited — calçados e lifestyle em linha premium.">
+  <title>CORE Limited | Calçados & Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-  <!-- Top bar -->
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <span>🚚 Frete para todo Brasil</span>
-      <span class="dot">•</span>
-      <span>🔁 Troca em 7 dias</span>
-      <span class="dot">•</span>
-      <span>🧵 Algodão premium + estampa resistente</span>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="header" id="topo">
-    <div class="container header__inner">
-      <a class="brand" href="#topo" aria-label="Ir para o topo">
-        <img src="assets/logo-core-circle.jpg" alt="Logo CORE Limited" class="brand__logo" />
-        <div class="brand__text">
-          <div class="brand__name">CORE</div>
-          <div class="brand__sub">limited</div>
-        </div>
-      </a>
-
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#colecoes">Coleções</a>
-        <a href="#loja">Loja</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contato">Contato</a>
-      </nav>
-
-      <div class="header__actions">
-        <button class="icon-btn" id="btnSearch" aria-label="Buscar produtos" title="Buscar">
-          <span aria-hidden="true">⌕</span>
-        </button>
-        <button class="icon-btn" id="btnCart" aria-label="Abrir carrinho" title="Carrinho">
-          <span aria-hidden="true">🛒</span>
-          <span class="badge" id="cartCount">0</span>
-        </button>
-        <a class="btn btn--primary" href="#loja">Comprar agora</a>
-        <button class="icon-btn nav__toggle" id="btnNav" aria-label="Abrir menu" title="Menu">
-          <span aria-hidden="true">☰</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile nav -->
-    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <div class="mobile-nav__panel">
-        <div class="mobile-nav__head">
-          <span class="mobile-nav__title">Menu</span>
-          <button class="icon-btn" id="btnNavClose" aria-label="Fechar menu">✕</button>
-        </div>
-        <a href="#colecoes" class="mobile-link">Coleções</a>
-        <a href="#loja" class="mobile-link">Loja</a>
-        <a href="#sobre" class="mobile-link">Sobre</a>
-        <a href="#faq" class="mobile-link">FAQ</a>
-        <a href="#contato" class="mobile-link">Contato</a>
-        <div class="mobile-nav__cta">
-          <a class="btn btn--primary" href="#loja">Comprar agora</a>
-        </div>
-      </div>
+  <div class="announcement">FRETE PARA TODO O BRASIL <span>•</span> PAGAMENTO SEGURO VIA MERCADO PAGO</div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="CORE Limited">
+      <img src="assets/logo-core-circle.jpg" alt="CORE Limited">
+      <span>CORE <small>limited</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#novidades">Novidades</a>
+      <a href="#calcados">Calçados</a>
+      <a href="#vestuario">Vestuário</a>
+      <a href="#sobre">A CORE</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchButton" aria-label="Buscar">⌕</button>
+      <a class="admin-link" href="admin.html">Admin</a>
+      <button class="cart-button" id="cartButton">Sacola <span id="cartCount">0</span></button>
     </div>
   </header>
 
-  <main id="conteudo">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <div class="pill">COLEÇÃO LIMITADA • DROP 01</div>
-          <h1>
-            Disciplina de quem treina.
-            <span class="accent">Estilo de quem vive.</span>
-          </h1>
-          <p>
-            CORE é gymwear com pegada urbana: peças confortáveis, resistentes e com mensagens que lembram
-            o que realmente constrói resultado — constância, fé e pressão bem direcionada.
-          </p>
-
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#loja">Ver a loja</a>
-            <a class="btn btn--ghost" href="#colecoes">Explorar coleções</a>
-          </div>
-
-          <div class="hero__stats" role="list">
-            <div class="stat" role="listitem">
-              <div class="stat__k">+4</div>
-              <div class="stat__v">designs no drop</div>
-            </div>
-            <div class="stat" role="listitem">
-              <div class="stat__k">Premium</div>
-              <div class="stat__v">malha 100% algodão</div>
-            </div>
-            <div class="stat" role="listitem">
-              <div class="stat__k">Street Fit</div>
-              <div class="stat__v">caimento oversize</div>
-            </div>
-          </div>
-
-          <div class="note">*Prévia de loja (front-end). Integração de pagamento/estoque pode ser conectada depois.</div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">DROP 01 • LINHA PREMIUM</span>
+        <h1>Seu próximo passo começa no <em>CORE.</em></h1>
+        <p>Curadoria urbana de calçados e peças para quem combina movimento, estilo e presença.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#novidades">Comprar agora</a>
+          <a class="button button-ghost" href="#sobre">Conhecer a CORE</a>
         </div>
-
-        <div class="hero__visual">
-          <div class="hero-card">
-            <img src="assets/art-cross-core-lifestyle.jpg" alt="Arte CORE Lifestyle" />
-            <div class="hero-card__overlay">
-              <span class="tag">BEST SELLER</span>
-              <span class="price">R$ 139,90</span>
-            </div>
-          </div>
-          <div class="hero-mini">
-            <img src="assets/product-core-lifestyle-front.jpg" alt="Camiseta CORE Lifestyle minimal" />
-          </div>
-          <div class="hero-mini hero-mini--right">
-            <img src="assets/art-brasil-core.jpg" alt="Arte Brasil CORE" />
-          </div>
+        <div class="hero-benefits">
+          <span>✓ Estoque por tamanho</span><span>✓ Compra protegida</span><span>✓ Troca facilitada</span>
         </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/products/runner-grey.jpeg" alt="Tênis premium cinza">
+        <div class="hero-stamp"><strong>NOVO DROP</strong><span>34 — 44</span></div>
       </div>
     </section>
 
-    <!-- TRUST STRIP -->
-    <section class="trust">
-      <div class="container trust__grid">
-        <div class="trust__item">
-          <div class="trust__icon">🧵</div>
-          <div>
-            <div class="trust__t">Qualidade</div>
-            <div class="trust__d">Malha confortável e durável.</div>
-          </div>
-        </div>
-        <div class="trust__item">
-          <div class="trust__icon">🖨️</div>
-          <div>
-            <div class="trust__t">Estampa</div>
-            <div class="trust__d">Impressão com alta resistência.</div>
-          </div>
-        </div>
-        <div class="trust__item">
-          <div class="trust__icon">📦</div>
-          <div>
-            <div class="trust__t">Envio</div>
-            <div class="trust__d">Rastreio em todo pedido.</div>
-          </div>
-        </div>
-        <div class="trust__item">
-          <div class="trust__icon">🔁</div>
-          <div>
-            <div class="trust__t">Troca fácil</div>
-            <div class="trust__d">7 dias para trocar/tamanho.</div>
-          </div>
-        </div>
-      </div>
+    <section class="categories" aria-label="Categorias">
+      <button data-category="all" class="category-card is-active"><span>01</span>Todos</button>
+      <button data-category="casual" class="category-card"><span>02</span>Casual</button>
+      <button data-category="runner" class="category-card"><span>03</span>Runner</button>
+      <button data-category="court" class="category-card"><span>04</span>Court</button>
+      <button data-category="vestuario" class="category-card"><span>05</span>Vestuário</button>
     </section>
 
-    <!-- COLLECTIONS -->
-    <section class="section" id="colecoes">
-      <div class="container">
-        <div class="section__head">
-          <h2>Coleções</h2>
-          <p>Três linhas, um só objetivo: lembrar você do seu CORE.</p>
-        </div>
-
-        <div class="grid cols-3">
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/product-core-lifestyle-front.jpg" alt="Coleção Minimal" />
-            </div>
-            <div class="card__body">
-              <h3>Minimal</h3>
-              <p>Para quem prefere a presença silenciosa. Logo discreto, estética limpa, foco total.</p>
-              <a href="#loja" class="link">Ver peças →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/art-cross-core-lifestyle.jpg" alt="Coleção Cross & Grit" />
-            </div>
-            <div class="card__body">
-              <h3>Cross & Grit</h3>
-              <p>Texturas, energia e simbolismo. Feita para quem treina pesado e vive com propósito.</p>
-              <a href="#loja" class="link">Ver peças →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/art-brasil-core.jpg" alt="Coleção Brasil Capsule" />
-            </div>
-            <div class="card__body">
-              <h3>Brasil Capsule</h3>
-              <p>Identidade e atitude. Uma cápsula com cores e arte que chamam atenção sem pedir licença.</p>
-              <a href="#loja" class="link">Ver peças →</a>
-            </div>
-          </article>
+    <section class="catalog-section" id="novidades">
+      <div class="section-heading">
+        <div><span class="eyebrow">SELEÇÃO CORE</span><h2>Novidades</h2></div>
+        <div class="catalog-tools">
+          <label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar produto"></label>
+          <select id="sortSelect" aria-label="Ordenar produtos">
+            <option value="featured">Destaques</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="name">Nome</option>
+          </select>
         </div>
       </div>
+      <p class="catalog-status" id="catalogStatus"></p>
+      <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- SHOP -->
-    <section class="section section--dark" id="loja">
-      <div class="container">
-        <div class="section__head section__head--row">
-          <div>
-            <h2>Loja</h2>
-            <p>Selecione tamanho, adicione no carrinho e finalize em 1 clique.</p>
-          </div>
-
-          <div class="shop__tools">
-            <div class="search" id="searchWrap" hidden>
-              <input id="searchInput" type="search" placeholder="Buscar: cross, pressão, minimal..." autocomplete="off" />
-            </div>
-            <select id="filterSelect" aria-label="Filtrar produtos">
-              <option value="all">Todos</option>
-              <option value="minimal">Minimal</option>
-              <option value="cross">Cross & Grit</option>
-              <option value="faith">Fé & Frases</option>
-              <option value="brasil">Brasil Capsule</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="products" id="productsGrid" aria-live="polite"></div>
-
-        <div class="shop__foot">
-          <div class="subnote">💡 Dica: esta é uma loja demonstrativa (front-end). Dá para conectar com Shopify, WooCommerce, Mercado Pago ou checkout via WhatsApp.</div>
-        </div>
-      </div>
+    <section class="manifesto" id="sobre">
+      <div><span class="eyebrow">CORE LIMITED</span><h2>Estilo nasce no centro.</h2></div>
+      <p>Uma loja digital independente, criada para reunir lançamentos de calçados e lifestyle com atendimento próximo, estoque controlado e compra simples.</p>
+      <div class="manifesto-numbers"><span><strong>10</strong>unidades por grade</span><span><strong>11</strong>tamanhos de calçados</span><span><strong>3</strong>tamanhos de vestuário</span></div>
     </section>
 
-    <!-- LOOKBOOK -->
-    <section class="section" id="lookbook">
-      <div class="container">
-        <div class="section__head">
-          <h2>Lookbook</h2>
-          <p>Preto, textura e mensagens que ficam. Do treino pra rua, da rua pro treino.</p>
-        </div>
-
-        <div class="lookbook">
-          <div class="lookbook__big">
-            <img src="assets/lookbook-trio-quotes.jpg" alt="Trio de camisetas com frases" />
-          </div>
-          <div class="lookbook__stack">
-            <img src="assets/lookbook-trio.jpg" alt="Trio de camisetas com artes" />
-            <img src="assets/product-cross-back-model.jpg" alt="Camiseta CORE Lifestyle cruz nas costas" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section section--dark" id="sobre">
-      <div class="container">
-        <div class="about">
-          <div class="about__copy">
-            <h2>Sobre a CORE</h2>
-            <p>
-              CORE nasceu na rotina de quem treina de verdade: cedo, cansado, mesmo assim indo.
-              A estética é urbana e intensa — mas o recado é simples: <strong>constância vence</strong>.
-            </p>
-            <p>
-              As peças foram pensadas para encaixar no lifestyle fit/maromba: caimento confortável,
-              tecido firme e estampas que conversam com disciplina, propósito e superação.
-            </p>
-
-            <div class="about__bullets">
-              <div class="bullet">
-                <div class="bullet__t">Modelagem</div>
-                <div class="bullet__d">Oversize / street fit (unissex).</div>
-              </div>
-              <div class="bullet">
-                <div class="bullet__t">Acabamento</div>
-                <div class="bullet__d">Gola reforçada e costura firme.</div>
-              </div>
-              <div class="bullet">
-                <div class="bullet__t">Identidade</div>
-                <div class="bullet__d">Mensagens fortes, sem exagero.</div>
-              </div>
-            </div>
-
-            <a class="btn btn--primary" href="#loja">Quero minhas peças</a>
-          </div>
-
-          <div class="about__media">
-            <div class="frame">
-              <img src="assets/lookbook-front-back-angel.jpg" alt="Frente e costas da camiseta CORE" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="section" id="depoimentos">
-      <div class="container">
-        <div class="section__head">
-          <h2>Quem veste, entende</h2>
-          <p>Depoimentos fictícios para layout — substitua depois pelos reais.</p>
-        </div>
-
-        <div class="grid cols-3">
-          <article class="quote">
-            <p>“A malha é pesada na medida certa. No treino e na rua fica sinistro.”</p>
-            <div class="quote__who">— Bruno, 27 • musculação</div>
-          </article>
-          <article class="quote">
-            <p>“Caimento oversize perfeito. A estampa da ‘pressão’ virou minha favorita.”</p>
-            <div class="quote__who">— Rafa, 31 • cross training</div>
-          </article>
-          <article class="quote">
-            <p>“Comprei pra treinar, mas uso pra tudo. Passa visão sem falar alto.”</p>
-            <div class="quote__who">— Léo, 24 • lifestyle</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section--dark" id="faq">
-      <div class="container">
-        <div class="section__head">
-          <h2>FAQ</h2>
-          <p>Principais dúvidas antes de fechar o pedido.</p>
-        </div>
-
-        <div class="faq">
-          <details>
-            <summary>Qual é o prazo de envio?</summary>
-            <div class="faq__body">Em média 1–3 dias úteis para postagem + prazo do frete (PAC/SEDEX). No lançamento, o volume pode aumentar.</div>
-          </details>
-          <details>
-            <summary>Como escolher o tamanho?</summary>
-            <div class="faq__body">A modelagem é street/oversize. Se você gosta mais justo, considere 1 tamanho abaixo. (Adicione tabela de medidas aqui.)</div>
-          </details>
-          <details>
-            <summary>Como funciona troca/devolução?</summary>
-            <div class="faq__body">Você tem 7 dias após o recebimento para solicitar troca (tamanho/defeito). Ajuste a política conforme sua operação.</div>
-          </details>
-          <details>
-            <summary>Tem loja física?</summary>
-            <div class="faq__body">Por enquanto, somente online. Você pode finalizar pelo checkout ou via WhatsApp.</div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- NEWSLETTER / CTA -->
-    <section class="section" id="contato">
-      <div class="container">
-        <div class="cta">
-          <div>
-            <h2>Quer entrar na lista VIP?</h2>
-            <p>Receba aviso de drops, cupons e reposições. Sem spam.</p>
-          </div>
-          <form class="cta__form" id="newsletterForm">
-            <input type="email" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail" />
-            <button class="btn btn--primary" type="submit">Quero entrar</button>
-          </form>
-        </div>
-
-        <div class="contact">
-          <div class="contact__card">
-            <h3>Atendimento</h3>
-            <p>Use o WhatsApp para fechar pedido e tirar dúvidas.</p>
-            <a class="btn btn--ghost" id="waLink" href="#">Abrir WhatsApp</a>
-            <div class="tiny">Dica: defina seu número no <code>app.js</code> quando for publicar.</div>
-          </div>
-
-          <div class="contact__card">
-            <h3>Redes</h3>
-            <p>Instagram / TikTok / YouTube (placeholders)</p>
-            <div class="social">
-              <a href="#" aria-label="Instagram">Instagram</a>
-              <a href="#" aria-label="TikTok">TikTok</a>
-              <a href="#" aria-label="YouTube">YouTube</a>
-            </div>
-          </div>
-
-          <div class="contact__card">
-            <h3>Pagamentos</h3>
-            <p>PIX, cartão e boleto (conectar no seu gateway favorito).</p>
-            <div class="pay" aria-hidden="true">PIX • VISA • MASTER • BOLETO</div>
-          </div>
-        </div>
-      </div>
+    <section class="newsletter" id="contato">
+      <div><span class="eyebrow">LISTA CORE</span><h2>Receba os próximos drops.</h2></div>
+      <form id="newsletterForm"><input type="email" required placeholder="seu@email.com"><button class="button button-primary">Cadastrar</button></form>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div>
-        <div class="footer__brand">CORE <span>limited</span></div>
-        <div class="footer__small">© <span id="year"></span> CORE Limited. Todos os direitos reservados.</div>
-      </div>
-      <div class="footer__links">
-        <a href="#faq">FAQ</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#loja">Loja</a>
-        <a href="#topo">Topo</a>
+  <footer><span>© <span id="year"></span> CORE Limited</span><span>Calçados • Lifestyle • Movimento</span></footer>
+
+  <div class="overlay" id="productModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close-modal aria-label="Fechar">×</button>
+      <div class="modal-image"><img id="modalImage" alt=""></div>
+      <div class="modal-content">
+        <span class="eyebrow" id="modalCategory"></span><h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p><strong class="modal-price" id="modalPrice"></strong>
+        <div><span class="field-title">Escolha o tamanho</span><div class="size-grid" id="modalSizes"></div></div>
+        <p class="stock-message" id="stockMessage"></p>
+        <button class="button button-primary button-wide" id="addToCartButton">Adicionar à sacola</button>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- CART DRAWER -->
-  <div class="drawer" id="cartDrawer" aria-hidden="true">
-    <div class="drawer__backdrop" id="cartBackdrop"></div>
-    <aside class="drawer__panel" role="dialog" aria-label="Carrinho">
-      <div class="drawer__head">
-        <div>
-          <div class="drawer__title">Carrinho</div>
-          <div class="drawer__sub" id="cartSub">0 itens</div>
-        </div>
-        <button class="icon-btn" id="btnCartClose" aria-label="Fechar carrinho">✕</button>
-      </div>
-
-      <div class="drawer__body">
-        <div class="cart" id="cartItems"></div>
-      </div>
-
-      <div class="drawer__foot">
-        <div class="totals">
-          <div class="totals__row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
-          <div class="totals__row"><span>Frete</span><span class="muted">Calculado no checkout</span></div>
-        </div>
-        <button class="btn btn--primary btn--block" id="btnCheckout">Finalizar pedido</button>
-        <button class="btn btn--ghost btn--block" id="btnContinue">Continuar comprando</button>
+  <div class="drawer-wrap" id="cartDrawer" hidden>
+    <button class="drawer-backdrop" data-close-cart aria-label="Fechar sacola"></button>
+    <aside class="cart-drawer" aria-label="Sacola de compras">
+      <div class="drawer-header"><div><span class="eyebrow">SEU PEDIDO</span><h2>Sacola</h2></div><button class="modal-close" data-close-cart>×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+        <small>Frete calculado após o preenchimento do endereço.</small>
+        <button class="button button-primary button-wide" id="checkoutButton">Ir para o pagamento</button>
       </div>
     </aside>
   </div>
 
-  <!-- PRODUCT MODAL -->
-  <div class="modal" id="productModal" aria-hidden="true">
-    <div class="modal__backdrop" id="productBackdrop"></div>
-    <div class="modal__panel" role="dialog" aria-label="Detalhes do produto">
-      <button class="icon-btn modal__close" id="btnProductClose" aria-label="Fechar">✕</button>
-      <div class="pm" id="productModalContent"></div>
-    </div>
-  </div>
-
-  <!-- CHECKOUT MODAL -->
-  <div class="modal" id="checkoutModal" aria-hidden="true">
-    <div class="modal__backdrop" id="checkoutBackdrop"></div>
-    <div class="modal__panel modal__panel--wide" role="dialog" aria-label="Checkout">
-      <button class="icon-btn modal__close" id="btnCheckoutClose" aria-label="Fechar">✕</button>
-      <div class="checkout">
-        <div>
-          <h3>Checkout (demo)</h3>
-          <p class="muted">Preencha para gerar um pedido simulado e abrir o WhatsApp com a lista do carrinho.</p>
-
-          <form class="form" id="checkoutForm">
-            <div class="form__row">
-              <label>Nome
-                <input required name="nome" placeholder="Seu nome" />
-              </label>
-              <label>Telefone
-                <input required name="telefone" placeholder="(11) 99999-9999" />
-              </label>
-            </div>
-            <div class="form__row">
-              <label>E-mail
-                <input required type="email" name="email" placeholder="voce@email.com" />
-              </label>
-              <label>CEP
-                <input required name="cep" placeholder="00000-000" />
-              </label>
-            </div>
-            <label>Endereço
-              <input required name="endereco" placeholder="Rua, número, bairro, cidade/UF" />
-            </label>
-
-            <label>Pagamento
-              <select name="pagamento">
-                <option value="pix">PIX</option>
-                <option value="cartao">Cartão</option>
-                <option value="boleto">Boleto</option>
-              </select>
-            </label>
-
-            <button class="btn btn--primary btn--block" type="submit">Gerar pedido e abrir WhatsApp</button>
-            <div class="tiny">Para publicar com pagamento real, conecte Mercado Pago / Stripe / Shopify / WooCommerce.</div>
-          </form>
-        </div>
-
-        <aside class="checkout__summary">
-          <div class="sum__title">Resumo</div>
-          <div class="sum__items" id="checkoutItems"></div>
-          <div class="sum__total">
-            <span>Total</span>
-            <strong id="checkoutTotal">R$ 0,00</strong>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </div>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js" onerror="this.remove()"></script>
+  <script src="catalog.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
