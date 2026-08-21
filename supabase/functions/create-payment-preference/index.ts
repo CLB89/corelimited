@@ -49,7 +49,8 @@ Deno.serve(async (request) => {
     const { data: order, error: orderError } = await supabase.rpc("create_checkout_order", {
       p_external_reference: externalReference,
       p_items: items,
-      p_allow_test: testMode
+      // Homologação encerrada: produtos inativos são recusados inclusive por chamadas manuais.
+      p_allow_test: false
     });
     if (orderError) throw new Error(orderError.message);
     orderId = String(order.orderId);
@@ -69,7 +70,6 @@ Deno.serve(async (request) => {
         failure: `${storeUrl}/?payment=failure`
       },
       auto_return: "approved",
-      notification_url: `${supabaseUrl}/functions/v1/mercadopago-webhook`,
       statement_descriptor: "CORE LIMITED"
     };
     const preferenceResponse = await fetch("https://api.mercadopago.com/checkout/preferences", {
