@@ -56,6 +56,8 @@ create table if not exists public.order_items (
 create index if not exists product_variants_product_idx on public.product_variants(product_id);
 create index if not exists orders_status_idx on public.orders(status);
 create index if not exists order_items_order_idx on public.order_items(order_id);
+create index if not exists order_items_product_idx on public.order_items(product_id);
+create index if not exists order_items_variant_idx on public.order_items(variant_id);
 
 alter table public.products enable row level security;
 alter table public.product_variants enable row level security;
@@ -66,14 +68,16 @@ grant select on public.products, public.product_variants to anon, authenticated;
 grant insert, update, delete on public.products, public.product_variants to authenticated;
 revoke all on public.orders, public.order_items from anon, authenticated;
 
-create policy "public_read_active_products" on public.products for select to anon, authenticated using (active = true or (select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "public_read_active_variants" on public.product_variants for select to anon, authenticated using (exists (select 1 from public.products p where p.id = product_id and p.active = true) or (select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "admin_insert_products" on public.products for insert to authenticated with check ((select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "admin_update_products" on public.products for update to authenticated using ((select auth.jwt()->'app_metadata'->>'role') = 'admin') with check ((select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "admin_delete_products" on public.products for delete to authenticated using ((select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "admin_insert_variants" on public.product_variants for insert to authenticated with check ((select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "admin_update_variants" on public.product_variants for update to authenticated using ((select auth.jwt()->'app_metadata'->>'role') = 'admin') with check ((select auth.jwt()->'app_metadata'->>'role') = 'admin');
-create policy "admin_delete_variants" on public.product_variants for delete to authenticated using ((select auth.jwt()->'app_metadata'->>'role') = 'admin');
+create policy "public_read_active_products" on public.products for select to anon, authenticated using (active = true or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "public_read_active_variants" on public.product_variants for select to anon, authenticated using (exists (select 1 from public.products p where p.id = product_id and p.active = true) or ((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "admin_insert_products" on public.products for insert to authenticated with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "admin_update_products" on public.products for update to authenticated using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin') with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "admin_delete_products" on public.products for delete to authenticated using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "admin_insert_variants" on public.product_variants for insert to authenticated with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "admin_update_variants" on public.product_variants for update to authenticated using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin') with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "admin_delete_variants" on public.product_variants for delete to authenticated using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "deny_direct_orders_access" on public.orders for all to anon, authenticated using (false) with check (false);
+create policy "deny_direct_order_items_access" on public.order_items for all to anon, authenticated using (false) with check (false);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('product-images','product-images',true,5242880,array['image/jpeg','image/png','image/webp'])
