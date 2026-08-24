@@ -108,10 +108,20 @@
     <aside class="cart-drawer" aria-label="Sacola de compras">
       <div class="drawer-header"><div><span class="eyebrow">SEU PEDIDO</span><h2>Sacola</h2></div><button class="modal-close" data-close-cart>×</button></div>
       <div class="cart-items" id="cartItems" style="flex:1;min-height:0"></div>
+
+      <!-- Ação separada do rodapé financeiro para nunca ser empurrada para fora da viewport. -->
+      <div id="continueShoppingRow" style="flex:0 0 auto;padding:0 24px 12px;display:none">
+        <button
+          type="button"
+          id="continueShoppingButton"
+          data-close-cart
+          style="width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #3a3a3a;background:transparent;color:#f5f3ef;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer"
+        >Continuar comprando</button>
+      </div>
+
       <div class="cart-footer" style="flex:0 0 auto;padding:18px 24px">
         <div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
         <small style="margin-bottom:12px">Frete calculado após o preenchimento do endereço.</small>
-        <button class="button button-ghost button-wide" id="continueShoppingButton" data-close-cart style="margin-bottom:10px">Continuar comprando</button>
         <button class="button button-primary button-wide" id="checkoutButton">Ir para o pagamento</button>
       </div>
     </aside>
@@ -121,5 +131,20 @@
   <script src="config.js" onerror="this.remove()"></script>
   <script src="catalog.js"></script>
   <script src="app.js"></script>
+  <script>
+    (() => {
+      const cartItems = document.getElementById('cartItems');
+      const continueRow = document.getElementById('continueShoppingRow');
+      if (!cartItems || !continueRow) return;
+
+      const syncContinueShopping = () => {
+        const hasItems = Boolean(cartItems.querySelector('.cart-item'));
+        continueRow.style.display = hasItems ? 'block' : 'none';
+      };
+
+      new MutationObserver(syncContinueShopping).observe(cartItems, { childList: true });
+      syncContinueShopping();
+    })();
+  </script>
 </body>
 </html>
