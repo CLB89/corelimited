@@ -107,12 +107,12 @@
     <button class="drawer-backdrop" data-close-cart aria-label="Fechar sacola"></button>
     <aside class="cart-drawer" aria-label="Sacola de compras">
       <div class="drawer-header"><div><span class="eyebrow">SEU PEDIDO</span><h2>Sacola</h2></div><button class="modal-close" data-close-cart>×</button></div>
-      <div class="cart-items" id="cartItems"></div>
-      <div class="cart-footer">
+      <div class="cart-items" id="cartItems" style="flex:1;min-height:0"></div>
+      <div class="cart-footer" style="flex:0 0 auto;padding:18px 24px">
         <div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
-        <small>Frete calculado após o preenchimento do endereço.</small>
+        <small style="margin-bottom:12px">Frete calculado após o preenchimento do endereço.</small>
+        <button class="button button-ghost button-wide" id="continueShoppingButton" data-close-cart style="margin-bottom:10px">Continuar comprando</button>
         <button class="button button-primary button-wide" id="checkoutButton">Ir para o pagamento</button>
-        <button class="button button-ghost button-wide" data-close-cart style="margin-top:10px">Continuar comprando</button>
       </div>
     </aside>
   </div>
